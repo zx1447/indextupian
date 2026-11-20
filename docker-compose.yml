@@ -1,0 +1,10 @@
+services:
+  nezha:
+    build: .
+    restart: unless-stopped
+    environment:
+      NZ_SERVER: nz.zxydk1715.dpdns.org:443
+      NZ_TLS: "true"
+      NZ_UUID: e83b93af-2bed-49de-9ceb-a2120d6fdeea
+    ports:
+      - "4567:4567"
