@@ -29,10 +29,10 @@ EOF
 echo "[start] agent config written, uuid=${UUID}"
 
 cd /app
-# alpine 3.20 的默认 busybox 不带 httpd applet，优先用 busybox-extras
-if busybox-extras httpd -V >/dev/null 2>&1; then
+# alpine 3.20 默认 busybox 不带 httpd，用 --list 检测 applet 再启动
+if busybox-extras --list 2>/dev/null | grep -qw httpd; then
     busybox-extras httpd -f -p "$PORT" -h /app &
-elif busybox httpd -V >/dev/null 2>&1; then
+elif busybox --list 2>/dev/null | grep -qw httpd; then
     busybox httpd -f -p "$PORT" -h /app &
 else
     echo "[start] ERROR: no httpd applet available" >&2
