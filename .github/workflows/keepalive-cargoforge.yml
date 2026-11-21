@@ -19,7 +19,7 @@ jobs:
         run: |
           for URL in \
             "https://nezha-20692fb6.fastlayer.com/" \
-            "https://nezha-b23ce16b.fastlayer.com/" ; do
+            "https://nezha-614d26ca.fastlayer.com/" ; do
             CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 90 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
           done
