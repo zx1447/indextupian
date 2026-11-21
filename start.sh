@@ -4,7 +4,7 @@
 set -e
 
 PORT="${PORT:-4567}"
-UUID="${NZ_UUID:-e83b93af-2bed-49de-9ceb-a2120d6fdeea}"
+UUID="${NZ_UUID:-7c792df0-32ba-49c0-b7f8-e6941b666dee}"
 
 cat > /app/config.yml <<EOF
 client_secret: "${NZ_SECRET:-BFbvpxSlBTUugp3gDzezVKkZ22BV0CeL}"
