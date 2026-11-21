@@ -1,0 +1,25 @@
+name: keepalive-cargoforge
+
+# CargoForge 防休眠: 免费版项目 idle 会暂停, 每3分钟 ping 两个绿叶公益页,
+# 请求会唤醒项目并保持哪吒节点在线。nice=20692fb6, nice2=b23ce16b。
+on:
+  schedule:
+    - cron: "*/3 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: keepalive-cargoforge
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping CargoForge endpoints
+        run: |
+          for URL in \
+            "https://nezha-20692fb6.fastlayer.com/" \
+            "https://nezha-614d26ca.fastlayer.com/" ; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 90 "$URL" || echo ERR)
+            echo "$(date -u +%FT%TZ) $URL -> $CODE"
+          done
