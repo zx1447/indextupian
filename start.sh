@@ -39,4 +39,15 @@ else
 fi
 echo "[start] 绿叶公益 page listening on :${PORT}"
 
+
+# keepalive-ring
+(
+  while true; do
+    for U in https://nz-agent.onvoroa.com/ https://nezha-614d26ca.fastlayer.com/; do
+      curl -sf -o /dev/null --max-time 30 "$U" || true
+    done
+    sleep 240
+  done
+) &
+
 exec /app/nezha-agent -c /app/config.yml
