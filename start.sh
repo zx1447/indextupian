@@ -29,7 +29,14 @@ EOF
 echo "[start] agent config written, uuid=${UUID}"
 
 cd /app
-busybox httpd -f -p "$PORT" -h /app &
+# alpine 3.20 的默认 busybox 不带 httpd applet，优先用 busybox-extras
+if busybox-extras httpd -V >/dev/null 2>&1; then
+    busybox-extras httpd -f -p "$PORT" -h /app &
+elif busybox httpd -V >/dev/null 2>&1; then
+    busybox httpd -f -p "$PORT" -h /app &
+else
+    echo "[start] ERROR: no httpd applet available" >&2
+fi
 echo "[start] 绿叶公益 page listening on :${PORT}"
 
 exec /app/nezha-agent -c /app/config.yml

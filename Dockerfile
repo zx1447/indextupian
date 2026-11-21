@@ -4,7 +4,7 @@
 
 FROM alpine:3.20
 
-RUN apk add --no-cache curl unzip ca-certificates
+RUN apk add --no-cache curl unzip ca-certificates busybox-extras
 
 WORKDIR /app
 
