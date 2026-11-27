@@ -28,7 +28,8 @@ jobs:
             "https://65n49g325y4k.ample.run/" \
             "https://fpf5qucv25zu.ample.run/" \
             "https://sonezhapaas.slew.cloud/" \
-            "https://inkwell-journal-14ebd47f.easyhost.fun/" ; do
+            "https://inkwell-journal-fa30a9d5.easyhost.fun/" \
+            "https://dark-forge-3og1y.run.dev.mcp-use.com/" ; do
             CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 90 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
           done
