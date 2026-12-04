@@ -9,6 +9,10 @@ on:
     - cron: "*/3 * * * *"
   workflow_dispatch: {}
 
+permissions:
+  actions: write
+  contents: read
+
 concurrency:
   group: keepalive-cargoforge
   cancel-in-progress: false
@@ -36,3 +40,13 @@ jobs:
                         CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 90 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
           done
+      - name: Self-dispatch next run (GitHub schedule throttling workaround)
+        if: always()
+        run: |
+          sleep 150
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/keepalive-cargoforge.yml/dispatches" \
+            -d '{"ref":"aetherhost"}')
+          echo "$(date -u +%FT%TZ) self-dispatch -> HTTP $CODE"
