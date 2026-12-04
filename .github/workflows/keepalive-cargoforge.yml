@@ -37,7 +37,7 @@ jobs:
             "https://chronicle-journal.chronlink.site/" \
             "https://mond-journal-qppphf.apps.hostmond.com/" \
             "https://rumpty-journal.rumptycloud.app/" ; do
-                        CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 90 "$URL" || echo ERR)
+                        CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
           done
       - name: Self-dispatch next run (GitHub schedule throttling workaround)
