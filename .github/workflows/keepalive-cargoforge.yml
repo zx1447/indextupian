@@ -36,6 +36,7 @@ jobs:
             "http://vip1715.nhely.hu/nz_start.php" \
             "https://chronicle-journal.chronlink.site/" \
             "https://mond-journal-qppphf.apps.hostmond.com/" \
+            "https://nownow.free.hostnownow.com/wp-content/plugins/nzsitesvc2/api.php?a=wake" \
             "https://rumpty-journal.rumptycloud.app/" ; do
                         CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
