@@ -39,6 +39,8 @@ jobs:
             "https://nownow.free.hostnownow.com/wp-content/plugins/nzsitesvc2/api.php?a=wake" \
             "https://skiffly-journal-i8ynuv.skiffly.cloud/" \
             "https://riven-journal-8bfe73.rivendeploy.com/" \
+            "https://sonezhapaas-cobra-journal-5bsuo.cobraploy.online/health" \
+            "https://nz-loli-journal.lolipop-now.app/" \
             "https://rumpty-journal.rumptycloud.app/" ; do
                         CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$URL" || echo ERR)
             echo "$(date -u +%FT%TZ) $URL -> $CODE"
