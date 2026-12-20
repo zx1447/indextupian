@@ -1,0 +1,24 @@
+name: keepalive-nana
+
+# CMO Studio (Azure App Service, US) 保活: 免费档无 Always On, 闲置20分钟站点被卸载,
+# 每3分钟 GET /health 保持进程常驻并确认哪吒节点(id=251 CMO Studio 美国云)在线。
+# uuid 95d1c599-6ca4-4f7e-b65d-3d0ff391f6c9, 分支 zx1447/sonezhapaas@cmopartners。
+on:
+  schedule:
+    - cron: "*/3 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: keepalive-nana
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping nana health
+        run: |
+          URL="https://nana.madebycmo.com/health"
+          R=$(curl -s --max-time 60 "$URL" || echo ERR)
+          CODE=$(echo "$R" | grep -o '"ok":[a-z]*' || echo "no-json")
+          echo "$(date -u +%FT%TZ) $URL -> $CODE"
